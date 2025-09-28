@@ -1,0 +1,17 @@
+from fastapi import FastAPI, File, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI()
+
+# Für lokale Tests: Frontend darf auf Backend zugreifen
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.post("/estimate")
+async def estimate(image: UploadFile = File(...)):
+    # Dummy Response
+    return {"message": f"Bild '{image.filename}' erhalten!", "calories": 0}
